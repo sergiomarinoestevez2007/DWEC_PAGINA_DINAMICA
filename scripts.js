@@ -266,11 +266,26 @@ function pintarCarrito() {
 // ============================================================
 
 function guardarBusquedaEnHistorial(textoBuscado) {
-  // TODO
+  let historial = JSON.parse(sessionStorage.getItem("historialBusquedas")) || [];
+
+  historial.unshift(textoBuscado);
+
+  if (historial.length > 5){
+    historial.pop();
+  }
+
+  sessionStorage.setItem("historialBusquedas",JSON.stringify(historial));
+  pintarHistorial();
 }
 
 function pintarHistorial() {
-  // TODO: leer sessionStorage y rellenar #listaHistorial.
+  let historial = JSON.parse(sessionStorage.getItem("historialBusquedas")) || [];
+  let lista = document.getElementById("listaHistorial");
+
+  lista.innerHTML="";
+  for (let i = 0; i < historial.length; i++) {
+    lista.innerHTML += "<li>" + historial[i] + "</li>"    
+  }
 }
 
 // ============================================================
