@@ -227,10 +227,36 @@ function vaciarCarrito() {
   pintarCarrito();
 }
 
+/**
+ * Lee el carrito de localStorage y genera las filas de #cuerpoCarrito.
+ * Calcula el subtotal de cada línea y el total, redondeados a 2 decimales
+ * con Math.round, y muestra el total en #totalCarrito.
+ */
 function pintarCarrito() {
-  // TODO: leer el carrito de localStorage y generar las filas
-  // de #cuerpoCarrito, calculando el total con Math y mostrándolo
-  // en #totalCarrito.
+  const carrito = JSON.parse(localStorage.getItem("carritoTienda")) || [];
+
+  let html = "";
+  let total = 0;
+
+  for (const item of carrito) {
+    // Subtotal de la línea: precio unidad x cantidad
+    const subtotal = Math.round(item.precio * item.cantidad * 100) / 100;
+    total += subtotal;
+
+    html += `<tr>
+      <td>${item.nombre}</td>
+      <td>${item.precio.toFixed(2)} €</td>
+      <td>${item.cantidad}</td>
+      <td>${subtotal.toFixed(2)} €</td>
+      <td><button onclick="eliminarDelCarrito(${item.id})">Eliminar</button></td>
+    </tr>`;
+  }
+
+  // Total redondeado a 2 decimales para evitar errores de coma flotante
+  total = Math.round(total * 100) / 100;
+
+  document.getElementById("cuerpoCarrito").innerHTML = html;
+  document.getElementById("totalCarrito").textContent = `Total: ${total.toFixed(2)} €`;
 } 
 
 // ============================================================
